@@ -5,7 +5,7 @@ The Session Host (`electron/services/sessionHost.cjs`) is a standalone Node serv
 ## Authentication & Socket Security
 
 - The socket is bound under a restrictive `0o177` umask and explicitly `chmod`ded to `0600` (`rw-------`).
-- File-mode `0600` on the Unix domain socket is the authentication boundary, matching the Agents Verse hook socket (`electron/services/office/hookSocket.cjs`).
+- File-mode `0600` on the Unix domain socket is the authentication boundary.
 
 ## Additive-Only Rule (Compatibility Contract)
 
