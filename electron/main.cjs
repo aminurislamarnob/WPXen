@@ -190,6 +190,17 @@ app.whenReady().then(() => {
   // Start polling service status
   startStatusPoller(win);
 
+  // One-time: take the retired Claude Code hook out of ~/.claude/settings.json.
+  // On a failure nothing is half-removed and the next launch tries again.
+  try {
+    require('./services/hookCleanup.cjs').removeClaudeHook(
+      store,
+      app.getPath('userData')
+    );
+  } catch (err) {
+    console.error('Claude Code hook cleanup:', err.message);
+  }
+
   // Services are children of this process now (see procman.cjs), so the app
   // is responsible for bringing them up: migrate away from brew services
   // (one-time), clean up any children orphaned by a previous hard crash,

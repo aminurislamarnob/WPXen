@@ -487,6 +487,12 @@ upgraded through every name. These shims are deliberate — don't tidy them away
   longer knows about; the notice stays up while any is on disk.
 - `dnsmasq.cjs` removes WPXen's block from Homebrew's shared `dnsmasq.conf`
   under any generation's comment (`LEGACY_CONF_COMMENT_NAMES`) when migrating.
+- `hookCleanup.cjs` removes, once per machine at launch, the Claude Code hook
+  that WPXen up to 0.6.6 could add to `~/.claude/settings.json` for a section
+  since removed. It matches entries by the forwarder's filename
+  (`wpxen-hook-forwarder.cjs`), leaves every other hook alone, backs the file up
+  to `settings.json.wpxen-bak`, and deletes the forwarder only after the edit
+  succeeds.
 
 Names the app now writes outside its bundle, each a constant at the top of its
 module: the nginx folder `wpxen/` with `wpxen-errors.conf`, the reserved
